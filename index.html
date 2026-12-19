@@ -1,20 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archie Prima Putra — Senior Product Manager</title>
-<meta name="description" content="Senior Product Manager in Jakarta. I find where work gets stuck, build the fix, and measure it.">
+<meta name="description" content="Jakarta-based Senior Product Manager Archie Prima Putra on growing Populix survey products, cutting vendor costs and building MVPs for clients.">
+<link rel="canonical" href="https://dikitlagipro.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dikitlagipro.github.io/">
+<meta property="og:title" content="Archie Prima Putra — Senior Product Manager">
+<meta property="og:description" content="Product decisions and results at Populix, a stadium operations case study and hands-on MVP work in Jakarta.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Archie Prima Putra",
+  "jobTitle": "Senior Product Manager",
+  "url": "https://dikitlagipro.github.io/",
+  "sameAs": ["https://www.linkedin.com/in/archieprima/", "https://github.com/dikitlagipro"],
+  "homeLocation": {"@type": "City", "name": "Jakarta"}
+}
+</script>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
   (function () {
-    var t = localStorage.getItem("theme");
-    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    document.documentElement.dataset.theme = t;
-    var l = localStorage.getItem("lang");
-    if (!l) l = (navigator.language || "").toLowerCase().indexOf("id") === 0 ? "id" : "en";
-    document.documentElement.lang = l;
+    const root = document.documentElement;
+    let theme, lang;
+    try {
+      theme = localStorage.getItem("theme");
+      lang = localStorage.getItem("lang");
+    } catch {}
+    root.dataset.theme = ["dark", "light"].includes(theme) ? theme :
+      matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    window.portfolioLanguage = ["en", "id"].includes(lang) ? lang :
+      /^id(-|$)/i.test(navigator.language) ? "id" : "en";
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,14 +48,20 @@
 
 <header class="bar">
   <div class="bar-in">
-    <a class="mark" href="#top" aria-label="Archie Prima Putra">
-      <span class="mark-name">Archie Prima Putra</span>
-      <span class="clock"><span data-i18n="city">Jakarta</span> <time class="num" id="clock"></time></span>
+    <a class="mark" href="#top" aria-label="Archie Prima Putra · Jakarta">
+      <img src="favicon.svg" alt="Archie Prima Putra" width="30" height="30">
+      <span class="clock">Jakarta <time class="num" id="clock"></time></span>
     </a>
-    <div class="controls">
+    <nav aria-label="Portfolio">
+      <a href="#impact" data-i18n="impactNav">Impact</a>
+      <a href="#hl" data-i18n="caseNav">Case study</a>
+      <a href="#projects" data-i18n="buildNav">Projects</a>
+      <a href="#career" data-i18n="careerNav">Career</a>
+    </nav>
+    <div class="controls" hidden>
       <div class="seg" role="group" aria-label="Language">
-        <button type="button" data-lang="id" aria-pressed="false">ID</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="id" lang="id" aria-label="ID – Bahasa Indonesia" aria-pressed="false">ID</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN – English" aria-pressed="false">EN</button>
       </div>
       <button type="button" class="theme" id="themeBtn" aria-label="Toggle color theme">
         <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>
@@ -46,54 +73,119 @@
 
 <main id="main" class="wrap" tabindex="-1">
   <section class="intro" id="top">
+    <div class="intro-copy">
     <h1 class="name">Archie Prima Putra</h1>
-    <p class="role" data-i18n="role">Senior Product Manager · Jakarta</p>
-    <p class="lede" data-i18n="lede">I find where work gets stuck, build the fix, and measure it.</p>
-    <p class="sub" data-i18n="sub">13+ years in tech, about 5 as a PM. B2B SaaS, B2C, fintech. I prototype my own PRDs.</p>
+    <p class="role">Senior Product Manager</p>
+    <p class="lede" data-i18n="lede">I managed five products at Populix. I also build MVPs for clients.</p>
     <ul class="links">
-      <li class="mail-group"><a class="link mail" href="mailto:archieprima@gmail.com?subject=Hello%20Archie" data-i18n="mailShort">Email</a><button type="button" class="link copy" id="copyEmail" data-email="archieprima@gmail.com" aria-label="Copy email address"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></svg><svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></button></li>
+      <li class="mail-group"><a class="link mail" href="mailto:archieprima@gmail.com?subject=Hello%20Archie"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m3 5 7 6 7-6"/></svg>Email</a><button type="button" class="link copy" hidden id="copyEmail" data-email="archieprima@gmail.com" aria-label="Copy email address"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></svg><svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></button></li>
       <li><a class="link" href="https://www.linkedin.com/in/archieprima/" rel="me noopener">LinkedIn<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></li>
       <li><a class="link" href="https://github.com/dikitlagipro" rel="me noopener">GitHub<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></li>
     </ul>
-    <figure class="scan" aria-hidden="true">
-      <canvas id="scan"></canvas>
-      <figcaption data-i18n="scanCap">Most problems show up in the data before anyone names them.</figcaption>
-    </figure>
-    <p class="sr-only" role="status" id="liveStatus"></p>
+    <p class="status" role="status" id="liveStatus"></p>
+    </div>
+    <button type="button" class="monogram" hidden>
+      <canvas aria-hidden="true" width="680" height="440"></canvas>
+    </button>
   </section>
 
-  <section class="block hl" id="hl" aria-labelledby="h-hl"></section>
-
-  <section class="block" aria-labelledby="h-cases">
-    <h2 id="h-cases" data-i18n="casesH">More problems solved</h2>
-    <ul class="cases" id="cases"></ul>
+  <section class="block impact" id="impact" aria-labelledby="h-impact">
+    <div class="section-title">
+      <h2 id="h-impact" data-i18n="impact">Results at Populix</h2>
+      <span class="num dim">2022–2026</span>
+    </div>
+    <article class="story">
+      <div>
+        <h3>Responova</h3>
+        <p data-i18n="resProblem">Respondent platform · 600K+ registered users</p>
+        <p data-i18n="resAction">I led development and integrated four survey partners.</p>
+      </div>
+      <figure class="trend viz">
+        <figcaption><strong class="big">+87%</strong><span data-i18n="revenue">monthly revenue</span></figcaption>
+        <div class="plot">
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs><pattern id="hatch" width="2" height="100" patternUnits="userSpaceOnUse"><path d="M1 0V100" stroke="currentColor" stroke-width=".4"/></pattern></defs>
+            <path d="M0 75L100 25V100H0Z" fill="url(#hatch)" opacity=".26" stroke="none"/>
+            <path d="M0 75L100 25" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="start"><span class="sr-only" data-i18n="before">Before</span><span class="num" data-i18n="from">IDR 127M</span></div>
+          <div class="end"><span class="sr-only" data-i18n="after">After</span><span class="num" data-i18n="to">IDR 238M</span></div>
+        </div>
+      </figure>
+    </article>
+    <article class="story">
+      <div>
+        <h3>Poplite <span aria-hidden="true">→</span> PopSurvey</h3>
+        <p data-i18n="popProblem">Self-service surveys · Launched in 12 months</p>
+        <p data-i18n="popAction">I led the launch, including pricing and payments.</p>
+        <p class="sub-result"><span class="num" data-i18n="octValue">IDR 580M</span> <span data-i18n="octLabel">revenue · Oct 2026</span></p>
+      </div>
+      <figure class="viz">
+        <figcaption><strong class="big">+55%</strong><span data-i18n="paid">paid launches per month</span></figcaption>
+        <div class="bars segmented">
+          <div class="brow"><span data-i18n="before">Before</span><span class="track"><span class="fill" style="--w:64.48%"></span></span><span class="num">118</span></div>
+          <div class="brow after"><span data-i18n="after">After</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="num">183</span></div>
+        </div>
+      </figure>
+    </article>
+    <article class="story">
+      <div>
+        <h3>AngketJS</h3>
+        <p data-i18n="angProblem">Vendor subscription → in-house platform</p>
+        <p data-i18n="angAction">I initiated AngketJS. We launched in Q3 2026.</p>
+      </div>
+      <figure class="viz">
+        <figcaption><strong class="big">USD 22K</strong><span data-i18n="savings">saved per year</span></figcaption>
+        <p class="unit" data-i18n="usage">Projects per month</p>
+        <div class="bars project-units">
+          <div class="brow"><span data-i18n="before">Before</span><span class="track"><span class="fill" style="--w:23.53%"></span></span><span class="num">4</span></div>
+          <div class="brow after"><span data-i18n="after">After</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="num">17</span></div>
+        </div>
+      </figure>
+    </article>
+    <details class="more" hidden>
+      <summary data-i18n="more">More at Populix · AI, analytics and prototyping</summary>
+      <ul class="cases" id="cases"></ul>
+    </details>
   </section>
 
-  <section class="block" aria-labelledby="h-method">
+  <section class="block hl" id="hl" aria-labelledby="h-hl">
+    <h2 id="h-hl">Event Command Centre</h2>
+    <p class="where" data-i18n="meta">Event production · Jakarta stadium · Oct–Dec 2026</p>
+    <p class="hl-claim" data-i18n="claim">Four tools, one app for 121 stadium cameras.</p>
+    <p class="note" data-i18n="rebuild">I wrote the PRD around problems we saw during the event.</p>
+    <div id="event"></div>
+  </section>
+
+  <section class="block dynamic" hidden aria-labelledby="h-method">
     <h2 id="h-method" data-i18n="methodH">How I work</h2>
     <ol class="pipe" id="pipe"></ol>
   </section>
 
-  <section class="block" aria-labelledby="h-builds">
-    <h2 id="h-builds" data-i18n="buildsH">Built hands-on</h2>
-    <p class="note" data-i18n-html="buildsNote">Client names withheld. Code at <a href="https://github.com/dikitlagipro" target="_blank" rel="noopener">github.com/dikitlagipro</a> and <a href="https://github.com/archiepro" target="_blank" rel="noopener">archiepro</a>, mostly private.</p>
-    <ul class="builds" id="builds"></ul>
+  <section class="block" id="projects" aria-labelledby="h-builds">
+    <h2 id="h-builds" data-i18n="buildsH">Projects I built</h2>
+    <p class="note" id="repo-note"><span data-i18n="code">Code on</span> <a href="https://github.com/dikitlagipro" target="_blank" rel="noopener">github.com/dikitlagipro</a> <span data-i18n="and">and</span> <a href="https://github.com/archiepro" target="_blank" rel="noopener">archiepro</a>. <span data-i18n="projectNote">Most repositories are private.</span></p>
+    <ul class="builds" id="builds"><li>Mine survey platform, brand tracking dashboards, Project Cost Ledger and <a href="https://goat-arena-delta.vercel.app">GOAT Arena</a></li></ul>
   </section>
 
-  <section class="block" aria-labelledby="h-path">
-    <h2 id="h-path" data-i18n="pathH">Path</h2>
-    <div class="gantt" id="gantt"></div>
-    <p class="edu"><span data-i18n="edu">B.Sc. Information Systems, BINUS University</span> <span class="num dim">2008–2012</span></p>
+  <section class="block" id="career" aria-labelledby="h-path">
+    <h2 id="h-path" data-i18n="pathH">Career</h2>
+    <p class="note" data-i18n="careerIntro">13+ years in tech · Nearly five in product management</p>
+    <div class="gantt" id="gantt">Product Manager · Populix (2022–2026) · Product Associate · Modalku (2019–2022)</div>
+    <div id="retail"></div>
+    <p class="edu"><span data-i18n="edu">Bachelor of Information Systems, BINUS University</span> <span class="num dim">2008–2012</span></p>
   </section>
 
-  <section class="block" aria-labelledby="h-kit">
-    <h2 id="h-kit" data-i18n="kitH">Toolkit</h2>
-    <div class="kit" id="kit"></div>
+  <section class="block dynamic" hidden aria-labelledby="h-kit">
+    <details class="tools">
+      <summary id="h-kit" data-i18n="kitH">Toolkit</summary>
+      <div class="kit" id="kit"></div>
+    </details>
   </section>
 
   <section class="close" aria-labelledby="h-close">
-    <h2 id="h-close" data-i18n="closeH">Got a problem nobody has named yet?</h2>
-    <p data-i18n="closeP">Open to Senior PM and product lead roles, and freelance MVP work.</p>
+    <h2 id="h-close" data-i18n="closeH">Let’s talk about your product</h2>
+    <p data-i18n="closeP">Senior PM, product lead or freelance MVP work.</p>
     <div class="close-actions">
       <a class="btn" href="mailto:archieprima@gmail.com?subject=Hello%20Archie" data-i18n="mail">Email me</a>
       <a class="link" href="https://www.linkedin.com/in/archieprima/" rel="me noopener">LinkedIn<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
@@ -103,7 +195,7 @@
 
 <footer class="foot wrap">
   <span class="dim">© <span class="num">2026</span> Archie Prima Putra</span>
-  <span class="dim">Jakarta, Indonesia</span>
+  <a href="#top" data-i18n="top">Back to top</a>
 </footer>
 
 <script src="app.js"></script>
