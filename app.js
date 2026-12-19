@@ -232,7 +232,7 @@
     $("#builds").innerHTML = BUILDS.map(b => {
       const name = b.url ? '<a href="'+b.url+'" target="_blank" rel="noopener">'+L(b.n)+arrow+'</a>' : L(b.n);
       return `<li class="build"><div><h3>${name}</h3><span class="for">${L(b.f)}</span></div>
-        <div><p>${L(b.d)}</p><div class="tags">${b.s.map(tag).join("")}</div></div></li>`;
+        <div class="build-info"><p>${L(b.d)}</p><div class="tags">${b.s.map(tag).join("")}</div></div></li>`;
     }).join("");
   }
   function renderGantt() {
@@ -338,7 +338,7 @@
         dots.push({x:10+10*col,y:10+10*row,ink:letter||period,dx:0,dy:0});
       }
     }
-    ctx.scale(2,2);
+    ctx.scale(canvas.width / 340, canvas.height / 220);
     let frame, start, cursor, palette;
     function colors() {
       const css=getComputedStyle(button);

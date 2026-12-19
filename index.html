@@ -52,12 +52,6 @@
       <img src="favicon.svg" alt="Archie Prima Putra" width="30" height="30">
       <span class="clock">Jakarta <time class="num" id="clock"></time></span>
     </a>
-    <nav aria-label="Portfolio">
-      <a href="#impact" data-i18n="impactNav">Impact</a>
-      <a href="#hl" data-i18n="caseNav">Case study</a>
-      <a href="#projects" data-i18n="buildNav">Projects</a>
-      <a href="#career" data-i18n="careerNav">Career</a>
-    </nav>
     <div class="controls" hidden>
       <div class="seg" role="group" aria-label="Language">
         <button type="button" data-lang="id" lang="id" aria-label="ID – Bahasa Indonesia" aria-pressed="false">ID</button>
@@ -68,6 +62,12 @@
         <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z"/></svg>
       </button>
     </div>
+    <nav aria-label="Portfolio">
+      <a href="#impact" data-i18n="impactNav">Impact</a>
+      <a href="#hl" data-i18n="caseNav">Case study</a>
+      <a href="#projects" data-i18n="buildNav">Projects</a>
+      <a href="#career" data-i18n="careerNav">Career</a>
+    </nav>
   </div>
 </header>
 
@@ -85,7 +85,7 @@
     <p class="status" role="status" id="liveStatus"></p>
     </div>
     <button type="button" class="monogram" hidden>
-      <canvas aria-hidden="true" width="680" height="440"></canvas>
+      <canvas aria-hidden="true" width="1020" height="660"></canvas>
     </button>
   </section>
 
@@ -150,10 +150,16 @@
   </section>
 
   <section class="block hl" id="hl" aria-labelledby="h-hl">
-    <h2 id="h-hl">Event Command Centre</h2>
-    <p class="where" data-i18n="meta">Event production · Jakarta stadium · Oct–Dec 2026</p>
-    <p class="hl-claim" data-i18n="claim">Four tools, one app for 121 stadium cameras.</p>
-    <p class="note" data-i18n="rebuild">I wrote the PRD around problems we saw during the event.</p>
+    <div class="event-intro">
+      <div>
+        <h2 id="h-hl">Event Command Centre</h2>
+        <p class="where" data-i18n="meta">Event production · Jakarta stadium · Oct–Dec 2026</p>
+      </div>
+      <div>
+        <p class="hl-claim" data-i18n="claim">Four tools, one app for 121 stadium cameras.</p>
+        <p class="note" data-i18n="rebuild">I wrote the PRD around problems we saw during the event.</p>
+      </div>
+    </div>
     <div id="event"></div>
   </section>
 
