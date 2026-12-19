@@ -1,0 +1,7 @@
+# Only the site ships. Working notes stay local.
+*
+!.gitignore
+!index.html
+!styles.css
+!app.js
+!favicon.svg
