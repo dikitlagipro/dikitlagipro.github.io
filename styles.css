@@ -118,12 +118,14 @@ html[lang="en"] .seg::before { transform: translateX(100%); }
 .link:hover { background: var(--bg-2); border-color: var(--fg-3); }
 .link:hover svg { transform: translate(1.5px, -1.5px); color: var(--fg); }
 .link:active { transform: scale(.98); }
-.copy { position: relative; display: inline-grid; }
-.copy > span { grid-area: 1 / 1; transition: opacity .25s var(--ease), transform .35s var(--ease), filter .25s; }
-.copy-done { opacity: 0; transform: translateY(6px); filter: blur(2px); color: var(--accent); }
-.copy.done .copy-label { opacity: 0; transform: translateY(-6px); filter: blur(2px); }
-.copy.done .copy-done { opacity: 1; transform: none; filter: none; }
-.copy.done { border-color: var(--accent); }
+.mail-group { display: inline-flex; }
+.mail-group .mail { border-radius: 999px 0 0 999px; border-right-width: 0; }
+.copy { position: relative; display: inline-grid; place-items: center; width: 2.5rem; padding: 0; border-radius: 0 999px 999px 0; }
+.copy svg { grid-area: 1 / 1; width: 14px; height: 14px; color: var(--fg-3); transition: opacity .25s var(--ease), transform .35s var(--ease); }
+.copy .i-check { opacity: 0; transform: scale(.6); color: var(--accent); }
+.copy.done .i-copy { opacity: 0; transform: scale(.6); }
+.copy.done .i-check { opacity: 1; transform: none; }
+.copy:hover svg { color: var(--fg); }
 
 /* hero scan */
 .scan { margin-top: 2.75rem; }

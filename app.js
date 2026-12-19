@@ -13,7 +13,7 @@
       role: "Senior Product Manager · Jakarta",
       lede: "I find where work gets stuck, build the fix, and measure it.",
       sub: "13+ years in tech, about 5 as a PM. B2B SaaS, B2C, fintech. I prototype my own PRDs.",
-      copy: "Copy email", copied: "Copied", copiedStatus: "Email address copied to clipboard",
+      mailShort: "Email", copyLabel: "Copy email address", noMail: "No mail app found. Address copied.", copiedStatus: "Email address copied to clipboard",
       scanCap: "Most problems show up in the data before anyone names them.",
       hlH: "Event Command Centre", hlBefore: "Before", hlAfter: "After", hlFlowH: "How it works",
       hlFieldH: "What the site taught me", hlDecH: "A product call in the PRD", hlTlH: "Timeline",
@@ -35,7 +35,7 @@
       role: "Senior Product Manager · Jakarta",
       lede: "Saya cari titik di mana kerja macet, bangun solusinya, lalu ukur hasilnya.",
       sub: "13+ tahun di teknologi, sekitar 5 tahun sebagai PM. B2B SaaS, B2C, fintech. Saya bikin prototipe untuk PRD saya sendiri.",
-      copy: "Salin email", copied: "Tersalin", copiedStatus: "Alamat email disalin",
+      mailShort: "Email", copyLabel: "Salin alamat email", noMail: "Aplikasi email tidak ditemukan. Alamat disalin.", copiedStatus: "Alamat email disalin",
       scanCap: "Kebanyakan masalah sudah terlihat di data sebelum ada yang menamainya.",
       hlH: "Event Command Centre", hlBefore: "Sebelum", hlAfter: "Sesudah", hlFlowH: "Cara kerjanya",
       hlFieldH: "Pelajaran dari lapangan", hlDecH: "Keputusan produk di PRD", hlTlH: "Linimasa",
@@ -326,6 +326,7 @@
     $$("[data-i18n]").forEach(function (el) { var v = t[el.dataset.i18n]; if (v != null) el.textContent = v; });
     $$("[data-i18n-html]").forEach(function (el) { var v = t[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
     $$(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    $("#copyEmail").setAttribute("aria-label", t.copyLabel);
     syncThemeLabel();
   }
 
@@ -380,17 +381,29 @@
     if (document.startViewTransition && !reduce.matches) document.startViewTransition(go); else go();
   });
 
-  /* ---------- copy email ---------- */
+  /* ---------- email: mailto first, copy as fallback ---------- */
   var copyBtn = $("#copyEmail"), copyTimer;
-  copyBtn.addEventListener("click", function () {
+  function copyEmail(msg) {
     var email = copyBtn.dataset.email;
     var done = function () {
-      copyBtn.classList.add("done"); $("#liveStatus").textContent = T[lang].copiedStatus;
+      copyBtn.classList.add("done"); $("#liveStatus").textContent = msg || T[lang].copiedStatus;
       clearTimeout(copyTimer);
-      copyTimer = setTimeout(function () { copyBtn.classList.remove("done"); $("#liveStatus").textContent = ""; }, 1800);
+      copyTimer = setTimeout(function () { copyBtn.classList.remove("done"); $("#liveStatus").textContent = ""; }, 2200);
     };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(email).then(done, function () { location.href = "mailto:" + email; });
-    else location.href = "mailto:" + email;
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(email).then(done, function () {});
+  }
+  copyBtn.addEventListener("click", function () { copyEmail(); });
+  // If no mail app takes the mailto (page never loses focus), copy the address instead.
+  $$('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      var left = false, onBlur = function () { left = true; };
+      addEventListener("blur", onBlur, { once: true });
+      document.addEventListener("visibilitychange", onBlur, { once: true });
+      setTimeout(function () {
+        removeEventListener("blur", onBlur); document.removeEventListener("visibilitychange", onBlur);
+        if (!left && document.hasFocus()) copyEmail(T[lang].noMail);
+      }, 900);
+    });
   });
 
   /* ---------- clock ---------- */
